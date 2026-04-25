@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop Laptops - 4A Laptop City</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-red': '#cc0000',
+                        'brand-orange': '#f28500',
+                        'brand-dark': '#0a0a0a',
+                        'brand-gray': '#1a1a1a',
+                        'brand-light': '#f4f4f5',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        :root {
+            --bg-main: #ffffff;
+            --bg-secondary: #f4f4f5;
+            --text-main: #0a0a0a;
+            --text-muted: #4b5563;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --glass-bg: rgba(255, 255, 255, 0.8);
+        }
+
+        .dark {
+            --bg-main: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --text-main: #ffffff;
+            --text-muted: #9ca3af;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --glass-bg: rgba(26, 26, 26, 0.6);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+        }
+
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(135deg, #ff3333, #f28500);
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -10px rgba(204, 0, 0, 0.3);
+            border-color: rgba(242, 133, 0, 0.5);
+        }
+
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, var(--border-color) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--border-color) 1px, transparent 1px);
+        }
+
+        /* Custom Checkbox */
+        input[type="checkbox"] {
+            appearance: none;
+            background-color: transparent;
+            margin: 0;
+            font: inherit;
+            color: currentColor;
+            width: 1.15em;
+            height: 1.15em;
+            border: 1px solid var(--text-muted);
+            border-radius: 0.25em;
+            display: grid;
+            place-content: center;
+        }
+
+        input[type="checkbox"]::before {
+            content: "";
+            width: 0.65em;
+            height: 0.65em;
+            transform: scale(0);
+            transition: 120ms transform ease-in-out;
+            box-shadow: inset 1em 1em var(--form-control-color, #cc0000);
+            background-color: #cc0000;
+            transform-origin: center;
+            clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        }
+
+        input[type="checkbox"]:checked::before {
+            transform: scale(1);
+        }
+
+        input[type="checkbox"]:checked {
+            border-color: #cc0000;
+        }
+    </style>
+    <script>
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            updateThemeIcon();
+        }
+
+        function updateThemeIcon() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const icons = document.querySelectorAll('.theme-icon');
+            icons.forEach(icon => {
+                icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+            });
+        }
+
+        // Run on load
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        document.addEventListener('DOMContentLoaded', updateThemeIcon);
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="font-sans selection:bg-brand-red selection:text-white antialiased overflow-x-hidden">
+
+    <!-- Top Contact Bar -->
+    <div class="bg-brand-red text-white py-2 text-xs md:text-sm font-medium z-50 relative">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-2">
+            <div class="flex items-center space-x-4 md:space-x-6">
+                <span class="flex items-center"><span
+                        class="material-symbols-outlined text-[16px] mr-1.5 opacity-80">location_on</span> Shop # 51,
+                    Ground Floor 3rd Gallery Rex City FSD</span>
+                <span class="hidden lg:flex items-center"><span
+                        class="material-symbols-outlined text-[16px] mr-1.5 opacity-80">mail</span>
+                    akhtaraleem555@gmail.com</span>
+            </div>
+            <div class="flex items-center space-x-3">
+                <span class="opacity-90">M. Hafiz Aleem Akhtar</span>
+                <span class="bg-white/20 px-3 py-1 rounded-full flex items-center font-bold tracking-wider">
+                    <span class="material-symbols-outlined text-[14px] mr-1.5">call</span> +92 300 77 888 53
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 glass-panel">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <!-- Brand Logo -->
+            <a href="index.html" class="flex items-center space-x-3 group">
+                <div class="w-12 h-12 bg-brand-red rounded-full flex items-center justify-center shadow-lg group-hover:rotate-12 transition-all duration-300 relative overflow-hidden">
+                    <span class="font-display font-black text-white text-2xl tracking-tighter relative z-10">4A</span>
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-display font-black text-2xl tracking-tight text-brand-dark dark:text-white group-hover:text-brand-red transition-colors duration-300">LAPTOP CITY</span>
+                    <span class="text-[10px] uppercase tracking-[0.25em] text-brand-red font-bold mt-1">We Deal In All Kinds</span>
+                </div>
+            </a>
+
+            <!-- Links -->
+            <div class="hidden lg:flex space-x-6 items-center">
+                <a href="index.html" class="font-display font-semibold text-gray-600 dark:text-gray-400 hover:text-brand-red transition-colors uppercase text-sm tracking-wide">Home</a>
+                <a href="products.html" class="font-display font-bold text-brand-dark dark:text-white relative after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:w-full after:h-0.5 after:bg-brand-red uppercase text-sm tracking-wide">Laptops</a>
+                <a href="index.html#repair" class="font-display font-semibold text-gray-600 dark:text-gray-400 hover:text-brand-red transition-colors uppercase text-sm tracking-wide">Repair Lab</a>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex items-center space-x-5">
+                <button onclick="toggleTheme()" class="text-gray-600 dark:text-gray-400 hover:text-brand-red transition-colors">
+                    <span class="material-symbols-outlined theme-icon text-2xl mt-1">dark_mode</span>
+                </button>
+                <a href="products.html" class="relative text-gray-600 dark:text-gray-400 hover:text-brand-red transition-colors group">
+                    <span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">shopping_cart</span>
+                    <span class="absolute -top-1 -right-2 bg-brand-red text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full shadow-lg">0</span>
+                </a>
+                <a href="https://wa.me/923007788853" target="_blank" class="hidden sm:flex items-center px-5 py-2.5 bg-brand-orange text-white rounded-lg font-bold transition-all transform hover:scale-105 shadow-lg shadow-brand-orange/20 uppercase tracking-wider text-sm">
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex-1 max-w-7xl w-full mx-auto px-6 flex relative py-8">
+        <!-- SideNavBar / Filters -->
+        <aside class="hidden lg:flex flex-col w-64 pr-8 sticky top-28 h-[calc(100vh-112px)] overflow-y-auto">
+            <div class="mb-8">
+                <h2 class="font-display font-black text-2xl text-brand-dark dark:text-white mb-2 uppercase tracking-wide">Filters</h2>
+                <div class="h-1 w-12 bg-brand-red rounded-full"></div>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Brand Filter -->
+                <div class="border-b border-black/10 dark:border-white/10 pb-6">
+                    <h3 class="font-bold text-brand-dark dark:text-white mb-4 flex items-center">
+                        <span class="material-symbols-outlined mr-2 text-brand-orange">branding_watermark</span> Brand
+                    </h3>
+                    <div class="space-y-3 pl-1 text-sm text-gray-600 dark:text-gray-400">
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" /> <span class="group-hover:text-brand-red transition-colors">Apple</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" /> <span class="group-hover:text-brand-red transition-colors">Dell</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" /> <span class="group-hover:text-white transition-colors">HP</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" /> <span class="group-hover:text-white transition-colors">Lenovo</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" /> <span class="group-hover:text-white transition-colors">ASUS</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Processor Filter -->
+                <div class="border-b border-black/10 dark:border-white/10 pb-6">
+                    <h3 class="font-bold text-brand-dark dark:text-white mb-4 flex items-center">
+                        <span class="material-symbols-outlined mr-2 text-brand-orange">memory</span> Processor
+                    </h3>
+                    <div class="space-y-3 pl-1">
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" /> <span class="group-hover:text-white transition-colors">Intel Core i9</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" /> <span class="group-hover:text-white transition-colors">Intel Core i7</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" /> <span class="group-hover:text-white transition-colors">AMD Ryzen 9</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" /> <span class="group-hover:text-white transition-colors">Apple M2/M3</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Condition Filter -->
+                <div class="pb-6">
+                    <h3 class="font-bold text-brand-dark dark:text-white mb-4 flex items-center">
+                        <span class="material-symbols-outlined mr-2 text-brand-orange">verified</span> Condition
+                    </h3>
+                    <div class="space-y-3 pl-1">
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" /> <span class="group-hover:text-white transition-colors">Brand New</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" /> <span class="group-hover:text-white transition-colors">Slightly Used</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <button class="w-full py-3 bg-black/5 dark:bg-white/5 hover:bg-brand-red border border-black/10 dark:border-white/10 hover:border-brand-red text-brand-dark dark:text-white rounded-lg font-bold transition-all">
+                    Apply Filters
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 lg:pl-8 lg:border-l lg:border-black/10 dark:border-white/10">
+            
+            <!-- Header & Controls -->
+            <div class="flex flex-col md:flex-row justify-between items-end mb-8 pb-4 border-b border-black/10 dark:border-white/10">
+                <div>
+                    <div class="flex items-center gap-2 text-sm text-gray-500 mb-2">
+                        <a href="index.html" class="hover:text-white transition-colors">Home</a>
+                        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+                        <span class="text-brand-orange font-medium">Shop</span>
+                    </div>
+                    <h1 class="font-display font-black text-4xl text-brand-dark dark:text-white">Our <span class="text-gradient">Inventory</span></h1>
+                    <p class="text-sm mt-2">Showing 1-9 of 247 results</p>
+                </div>
+                <div class="mt-4 md:mt-0 flex items-center gap-3">
+                    <label class="font-bold text-sm uppercase tracking-wider text-gray-600 dark:text-gray-400" for="sort">Sort By</label>
+                    <select id="sort" class="bg-white dark:bg-brand-gray border border-black/10 dark:border-white/10 text-brand-dark dark:text-white text-sm rounded-lg py-2 pl-3 pr-8 focus:ring-brand-red focus:border-brand-red outline-none appearance-none cursor-pointer shadow-sm">
+                        <option>Recommended</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                        <option>Newest Arrivals</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Card 1 -->
+                <div class="glass-panel p-5 rounded-2xl flex flex-col group card-hover relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-red/10 rounded-full blur-[40px] pointer-events-none group-hover:bg-brand-red/20 transition-colors"></div>
+                    
+                    <div class="relative mb-4 h-48 bg-transparent rounded-xl flex items-center justify-center p-4">
+                        <div class="absolute top-2 left-2 z-10 bg-gradient-to-r from-brand-red to-brand-orange text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm">New Arrival</div>
+                        <img src="images/VIC_BALACK_285x.avif" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500 drop-shadow-xl" alt="ThinkPad" />
+                    </div>
+                    
+                    <div class="flex flex-col flex-1 z-10">
+                        <div class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">Lenovo</div>
+                        <h3 class="font-display font-bold text-lg text-brand-dark dark:text-white mb-3 leading-tight group-hover:text-brand-orange transition-colors"><a href="product_details.html">ThinkPad X1 Carbon Gen 10</a></h3>
+                        
+                        <div class="space-y-1.5 mb-4 text-xs">
+                            <div class="flex justify-between border-b border-black/5 dark:border-white/5 pb-1.5"><span class="text-gray-600 dark:text-gray-400">Processor</span> <span class="text-brand-dark dark:text-white font-medium">Core i7-1260P</span></div>
+                            <div class="flex justify-between border-b border-black/5 dark:border-white/5 pb-1.5"><span class="text-gray-600 dark:text-gray-400">RAM</span> <span class="text-brand-dark dark:text-white font-medium">16GB LPDDR5</span></div>
+                            <div class="flex justify-between"><span class="text-gray-600 dark:text-gray-400">Storage</span> <span class="text-brand-dark dark:text-white font-medium">512GB NVMe</span></div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-black/10 dark:border-white/10">
+                            <div class="font-display font-black text-xl text-brand-dark dark:text-white">$1,499</div>
+                            <a href="product_details.html" class="px-4 py-2 bg-black/5 dark:bg-white/5 hover:bg-brand-red border border-black/10 dark:border-white/10 hover:border-brand-red text-brand-dark dark:text-white hover:text-white text-xs font-bold rounded-lg uppercase tracking-wide transition-all">Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-panel p-5 rounded-2xl flex flex-col group card-hover relative overflow-hidden border-brand-orange/30">
+                    <div class="absolute inset-0 bg-brand-orange/5 pointer-events-none"></div>
+                    
+                    <div class="relative mb-4 h-48 bg-transparent rounded-xl flex items-center justify-center p-4">
+                        <div class="absolute top-2 left-2 z-10 bg-white/10 border border-brand-orange text-brand-orange text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider backdrop-blur-md">Best Seller</div>
+                        <img src="images/hp-450-10_66c5c90e-d5a2-45fe-8d07-f607ed7a2815_1024x1024@2x.webp" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500 drop-shadow-xl" alt="MacBook" />
+                    </div>
+                    
+                    <div class="flex flex-col flex-1 z-10">
+                        <div class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">Apple</div>
+                        <h3 class="font-display font-bold text-lg text-brand-dark dark:text-white mb-3 leading-tight group-hover:text-brand-orange transition-colors"><a href="product_details.html">MacBook Pro 14" M2</a></h3>
+                        
+                        <div class="space-y-1.5 mb-4 text-xs">
+                            <div class="flex justify-between border-b border-black/5 dark:border-white/5 pb-1.5"><span class="text-gray-600 dark:text-gray-400">Chip</span> <span class="text-brand-dark dark:text-white font-medium">Apple M2 Pro</span></div>
+                            <div class="flex justify-between border-b border-black/5 dark:border-white/5 pb-1.5"><span class="text-gray-600 dark:text-gray-400">RAM</span> <span class="text-brand-dark dark:text-white font-medium">16GB Unified</span></div>
+                            <div class="flex justify-between"><span class="text-gray-600 dark:text-gray-400">Storage</span> <span class="text-brand-dark dark:text-white font-medium">1TB SSD</span></div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-black/10 dark:border-white/10">
+                            <div class="font-display font-black text-xl text-brand-orange">$1,999</div>
+                            <a href="product_details.html" class="px-4 py-2 bg-brand-orange hover:bg-orange-600 text-brand-dark dark:text-white text-xs font-bold rounded-lg uppercase tracking-wide transition-all shadow-[0_0_15px_rgba(242,133,0,0.3)]">Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-panel p-5 rounded-2xl flex flex-col group card-hover relative overflow-hidden">
+                    <div class="relative mb-4 h-48 bg-transparent rounded-xl flex items-center justify-center p-4">
+                        <img src="images/dell-3520_1024x1024@2x.webp" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500 drop-shadow-xl" alt="Dell XPS" />
+                    </div>
+                    
+                    <div class="flex flex-col flex-1 z-10">
+                        <div class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">Dell</div>
+                        <h3 class="font-display font-bold text-lg text-brand-dark dark:text-white mb-3 leading-tight group-hover:text-brand-orange transition-colors"><a href="product_details.html">Dell XPS 15</a></h3>
+                        
+                        <div class="space-y-1.5 mb-4 text-xs">
+                            <div class="flex justify-between border-b border-black/5 dark:border-white/5 pb-1.5"><span class="text-gray-600 dark:text-gray-400">Processor</span> <span class="text-brand-dark dark:text-white font-medium">Core i9-13900H</span></div>
+                            <div class="flex justify-between border-b border-black/5 dark:border-white/5 pb-1.5"><span class="text-gray-600 dark:text-gray-400">RAM</span> <span class="text-brand-dark dark:text-white font-medium">32GB DDR5</span></div>
+                            <div class="flex justify-between"><span class="text-gray-600 dark:text-gray-400">Storage</span> <span class="text-brand-dark dark:text-white font-medium">1TB Gen4 SSD</span></div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-black/10 dark:border-white/10">
+                            <div class="font-display font-black text-xl text-brand-dark dark:text-white">$2,249</div>
+                            <a href="product_details.html" class="px-4 py-2 bg-black/5 dark:bg-white/5 hover:bg-brand-red border border-black/10 dark:border-white/10 hover:border-brand-red text-brand-dark dark:text-white hover:text-white text-xs font-bold rounded-lg uppercase tracking-wide transition-all">Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-panel p-5 rounded-2xl flex flex-col group card-hover relative overflow-hidden">
+                    <div class="relative mb-4 h-48 bg-transparent rounded-xl flex items-center justify-center p-4">
+                        <img src="images/hp-450-10-1_688b7cd7-91da-4895-a195-ba2a2ae37f26_1024x1024@2x.webp" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500 drop-shadow-xl" alt="HP Laptop" />
+                    </div>
+                    
+                    <div class="flex flex-col flex-1 z-10">
+                        <div class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">HP</div>
+                        <h3 class="font-display font-bold text-lg text-brand-dark dark:text-white mb-3 leading-tight group-hover:text-brand-orange transition-colors"><a href="product_details.html">ProBook G9 Titan</a></h3>
+                        
+                        <div class="space-y-1.5 mb-4 text-xs">
+                            <div class="flex justify-between border-b border-black/5 dark:border-white/5 pb-1.5"><span class="text-gray-600 dark:text-gray-400">Processor</span> <span class="text-brand-dark dark:text-white font-medium">Intel i7</span></div>
+                            <div class="flex justify-between border-b border-black/5 dark:border-white/5 pb-1.5"><span class="text-gray-600 dark:text-gray-400">GPU</span> <span class="text-brand-dark dark:text-white font-medium">RTX 4060</span></div>
+                            <div class="flex justify-between"><span class="text-gray-600 dark:text-gray-400">Storage</span> <span class="text-brand-dark dark:text-white font-medium">1TB SSD</span></div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-black/10 dark:border-white/10">
+                            <div class="font-display font-black text-xl text-brand-dark dark:text-white">$1,899</div>
+                            <a href="product_details.html" class="px-4 py-2 bg-black/5 dark:bg-white/5 hover:bg-brand-red border border-black/10 dark:border-white/10 hover:border-brand-red text-brand-dark dark:text-white hover:text-white text-xs font-bold rounded-lg uppercase tracking-wide transition-all">Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="glass-panel p-5 rounded-2xl flex flex-col group card-hover relative overflow-hidden">
+                    <div class="relative mb-4 h-48 bg-transparent rounded-xl flex items-center justify-center p-4">
+                         <div class="absolute top-2 right-2 z-10 bg-brand-red/20 border border-brand-red text-brand-red text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider backdrop-blur-md">Sale</div>
+                        <img src="images/hp_elitebook_640_g101_1024x1024@2x.webp" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500 drop-shadow-xl" alt="Asus Laptop" />
+                    </div>
+                    
+                    <div class="flex flex-col flex-1 z-10">
+                        <div class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">ASUS</div>
+                        <h3 class="font-display font-bold text-lg text-brand-dark dark:text-white mb-3 leading-tight group-hover:text-brand-orange transition-colors"><a href="product_details.html">AeroSlim 14"</a></h3>
+                        
+                        <div class="space-y-1.5 mb-4 text-xs">
+                            <div class="flex justify-between border-b border-black/5 dark:border-white/5 pb-1.5"><span class="text-gray-600 dark:text-gray-400">Processor</span> <span class="text-brand-dark dark:text-white font-medium">Intel Evo i7</span></div>
+                            <div class="flex justify-between border-b border-black/5 dark:border-white/5 pb-1.5"><span class="text-gray-600 dark:text-gray-400">RAM</span> <span class="text-brand-dark dark:text-white font-medium">16GB</span></div>
+                            <div class="flex justify-between"><span class="text-gray-600 dark:text-gray-400">Storage</span> <span class="text-brand-dark dark:text-white font-medium">512GB SSD</span></div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-black/10 dark:border-white/10">
+                            <div>
+                                <span class="block text-[10px] text-gray-500 line-through">$1,499</span>
+                                <span class="font-display font-black text-xl text-brand-orange">$1,299</span>
+                            </div>
+                            <a href="product_details.html" class="px-4 py-2 bg-black/5 dark:bg-white/5 hover:bg-brand-red border border-black/10 dark:border-white/10 hover:border-brand-red text-brand-dark dark:text-white hover:text-white text-xs font-bold rounded-lg uppercase tracking-wide transition-all">Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="glass-panel p-5 rounded-2xl flex flex-col group card-hover relative overflow-hidden">
+                    <div class="relative mb-4 h-48 bg-transparent rounded-xl flex items-center justify-center p-4">
+                        <img src="images/omen-16_1024x1024@2x.webp" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500 drop-shadow-xl" alt="Workstation" />
+                    </div>
+                    
+                    <div class="flex flex-col flex-1 z-10">
+                        <div class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">HP</div>
+                        <h3 class="font-display font-bold text-lg text-brand-dark dark:text-white mb-3 leading-tight group-hover:text-brand-orange transition-colors"><a href="product_details.html">WorkStation Z</a></h3>
+                        
+                        <div class="space-y-1.5 mb-4 text-xs">
+                            <div class="flex justify-between border-b border-black/5 dark:border-white/5 pb-1.5"><span class="text-gray-600 dark:text-gray-400">Processor</span> <span class="text-brand-dark dark:text-white font-medium">Intel Xeon</span></div>
+                            <div class="flex justify-between border-b border-black/5 dark:border-white/5 pb-1.5"><span class="text-gray-600 dark:text-gray-400">GPU</span> <span class="text-brand-dark dark:text-white font-medium">RTX A2000</span></div>
+                            <div class="flex justify-between"><span class="text-gray-600 dark:text-gray-400">Storage</span> <span class="text-brand-dark dark:text-white font-medium">2TB SSD</span></div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-black/10 dark:border-white/10">
+                            <div class="font-display font-black text-xl text-brand-dark dark:text-white">$3,499</div>
+                            <a href="product_details.html" class="px-4 py-2 bg-black/5 dark:bg-white/5 hover:bg-brand-red border border-black/10 dark:border-white/10 hover:border-brand-red text-brand-dark dark:text-white hover:text-white text-xs font-bold rounded-lg uppercase tracking-wide transition-all">Details</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Pagination -->
+            <div class="mt-12 flex justify-center gap-2">
+                <button class="w-10 h-10 rounded-lg flex items-center justify-center border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 text-gray-600 dark:text-gray-400 hover:text-brand-dark dark:text-white hover:bg-white/10 hover:border-white/20 transition-all">
+                    <span class="material-symbols-outlined text-[20px]">chevron_left</span>
+                </button>
+                <button class="w-10 h-10 rounded-lg flex items-center justify-center bg-gradient-to-r from-brand-red to-brand-orange text-brand-dark dark:text-white font-bold shadow-[0_0_15px_rgba(204,0,0,0.3)]">1</button>
+                <button class="w-10 h-10 rounded-lg flex items-center justify-center border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 text-gray-600 dark:text-gray-400 hover:text-brand-dark dark:text-white hover:bg-white/10 hover:border-white/20 transition-all font-medium">2</button>
+                <button class="w-10 h-10 rounded-lg flex items-center justify-center border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 text-gray-600 dark:text-gray-400 hover:text-brand-dark dark:text-white hover:bg-white/10 hover:border-white/20 transition-all font-medium">3</button>
+                <span class="w-10 h-10 flex items-center justify-center text-gray-600">...</span>
+                <button class="w-10 h-10 rounded-lg flex items-center justify-center border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 text-gray-600 dark:text-gray-400 hover:text-brand-dark dark:text-white hover:bg-white/10 hover:border-white/20 transition-all">
+                    <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+                </button>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark pt-20 pb-10 border-t-4 border-brand-red relative overflow-hidden mt-12">
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-2xl h-32 bg-brand-red/10 blur-[100px] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-12 mb-12 relative z-10">
+            
+            <div class="md:col-span-4">
+                <a href="index.html" class="flex items-center space-x-3 mb-6">
+                    <div class="w-10 h-10 bg-brand-red rounded-full flex items-center justify-center">
+                        <span class="font-display font-black text-white text-xl">4A</span>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-display font-black text-xl tracking-tight text-white">LAPTOP CITY</span>
+                    </div>
+                </a>
+                <p class="text-gray-400 text-sm mb-6 max-w-sm">
+                    We deals in all kind of Laptop and Repairing Lab. Providing precision hardware solutions and expert technical services.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-brand-red hover:text-white transition-colors">
+                        <span class="font-bold text-lg">f</span>
+                    </a>
+                    <a href="https://wa.me/923007788853" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-[#25D366] hover:text-white transition-colors">
+                        <i class="fa-brands fa-whatsapp text-[20px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="md:col-span-4">
+                <h4 class="font-display font-bold text-white text-lg mb-6 uppercase tracking-wider">Contact Info</h4>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li class="flex items-start">
+                        <span class="material-symbols-outlined text-brand-red mr-3 text-[20px]">person</span>
+                        <span class="font-medium text-white">M. Hafiz Aleem Akhtar</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="material-symbols-outlined text-brand-red mr-3 text-[20px]">location_on</span>
+                        <span>Shop # 51, Ground Floor<br>3rd Gallery, Rex City<br>Faisalabad.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="material-symbols-outlined text-brand-red mr-3 text-[20px]">call</span>
+                        <span>+92 300 77 888 53</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="material-symbols-outlined text-brand-red mr-3 text-[20px]">mail</span>
+                        <span>akhtaraleem555@gmail.com</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-4">
+                <h4 class="font-display font-bold text-white text-lg mb-6 uppercase tracking-wider">Quick Links</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="index.html" class="hover:text-brand-orange transition-colors flex items-center"><span class="material-symbols-outlined text-[16px] mr-2">arrow_right</span> Home</a></li>
+                    <li><a href="products.html" class="hover:text-brand-orange transition-colors flex items-center"><span class="material-symbols-outlined text-[16px] mr-2">arrow_right</span> Shop Laptops</a></li>
+                    <li><a href="index.html#repair" class="hover:text-brand-orange transition-colors flex items-center"><span class="material-symbols-outlined text-[16px] mr-2">arrow_right</span> Repairing Lab</a></li>
+                    <li><a href="#" class="hover:text-brand-orange transition-colors flex items-center"><span class="material-symbols-outlined text-[16px] mr-2">arrow_right</span> Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 font-medium">
+            <p>&copy; 2026 4A LAPTOP CITY. All Rights Reserved.</p>
+            <div class="mt-4 md:mt-0 space-x-4">
+                <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

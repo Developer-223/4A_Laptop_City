@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ThinkPad X1 Carbon - 4A Laptop City</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-red': '#cc0000',
+                        'brand-orange': '#f28500',
+                        'brand-dark': '#0a0a0a',
+                        'brand-gray': '#1a1a1a',
+                        'brand-light': '#f4f4f5',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        :root {
+            --bg-main: #ffffff;
+            --bg-secondary: #f4f4f5;
+            --text-main: #0a0a0a;
+            --text-muted: #4b5563;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --glass-bg: rgba(255, 255, 255, 0.8);
+        }
+
+        .dark {
+            --bg-main: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --text-main: #ffffff;
+            --text-muted: #9ca3af;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --glass-bg: rgba(26, 26, 26, 0.6);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+        }
+
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(135deg, #ff3333, #f28500);
+        }
+
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, var(--border-color) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--border-color) 1px, transparent 1px);
+        }
+
+        .thumbnail-active {
+            border-color: #cc0000 !important;
+            opacity: 1 !important;
+        }
+    </style>
+    <script>
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            updateThemeIcon();
+        }
+
+        function updateThemeIcon() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const icons = document.querySelectorAll('.theme-icon');
+            icons.forEach(icon => {
+                icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+            });
+        }
+
+        // Run on load
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        document.addEventListener('DOMContentLoaded', updateThemeIcon);
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="font-sans selection:bg-brand-red selection:text-white antialiased overflow-x-hidden">
+
+    <!-- Top Contact Bar -->
+    <div class="bg-brand-red text-white py-2 text-xs md:text-sm font-medium z-50 relative">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-2">
+            <div class="flex items-center space-x-4 md:space-x-6">
+                <span class="flex items-center"><span
+                        class="material-symbols-outlined text-[16px] mr-1.5 opacity-80">location_on</span> Shop # 51,
+                    Ground Floor 3rd Gallery Rex City FSD</span>
+                <span class="hidden lg:flex items-center"><span
+                        class="material-symbols-outlined text-[16px] mr-1.5 opacity-80">mail</span>
+                    akhtaraleem555@gmail.com</span>
+            </div>
+            <div class="flex items-center space-x-3">
+                <span class="opacity-90">M. Hafiz Aleem Akhtar</span>
+                <span class="bg-white/20 px-3 py-1 rounded-full flex items-center font-bold tracking-wider">
+                    <span class="material-symbols-outlined text-[14px] mr-1.5">call</span> +92 300 77 888 53
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 glass-panel">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <!-- Brand Logo -->
+            <a href="index.html" class="flex items-center space-x-3 group">
+                <div class="w-12 h-12 bg-brand-red rounded-full flex items-center justify-center shadow-lg group-hover:rotate-12 transition-all duration-300 relative overflow-hidden">
+                    <span class="font-display font-black text-white text-2xl tracking-tighter relative z-10">4A</span>
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-display font-black text-2xl tracking-tight text-brand-dark dark:text-white group-hover:text-brand-red transition-colors duration-300">LAPTOP CITY</span>
+                    <span class="text-[10px] uppercase tracking-[0.25em] text-brand-red font-bold mt-1">We Deal In All Kinds</span>
+                </div>
+            </a>
+
+            <!-- Links -->
+            <div class="hidden lg:flex space-x-6 items-center">
+                <a href="index.html" class="font-display font-semibold text-gray-600 dark:text-gray-400 hover:text-brand-red transition-colors uppercase text-sm tracking-wide">Home</a>
+                <a href="products.html" class="font-display font-bold text-brand-dark dark:text-white relative after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:w-full after:h-0.5 after:bg-brand-red uppercase text-sm tracking-wide">Laptops</a>
+                <a href="index.html#repair" class="font-display font-semibold text-gray-600 dark:text-gray-400 hover:text-brand-red transition-colors uppercase text-sm tracking-wide">Repair Lab</a>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex items-center space-x-5">
+                <button onclick="toggleTheme()" class="text-gray-600 dark:text-gray-400 hover:text-brand-red transition-colors">
+                    <span class="material-symbols-outlined theme-icon text-2xl mt-1">dark_mode</span>
+                </button>
+                <a href="products.html" class="relative text-gray-600 dark:text-gray-400 hover:text-brand-red transition-colors group">
+                    <span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">shopping_cart</span>
+                    <span class="absolute -top-1 -right-2 bg-brand-red text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full shadow-lg">0</span>
+                </a>
+                <a href="https://wa.me/923007788853" target="_blank" class="hidden sm:flex items-center px-5 py-2.5 bg-brand-orange text-white rounded-lg font-bold transition-all transform hover:scale-105 shadow-lg shadow-brand-orange/20 uppercase tracking-wider text-sm">
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-8">
+
+        <!-- Breadcrumbs -->
+        <div class="flex items-center gap-2 text-sm text-gray-500 mb-8">
+            <a href="index.html" class="hover:text-brand-red transition-colors">Home</a>
+            <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+            <a href="products.html" class="hover:text-brand-red transition-colors">Shop</a>
+            <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+            <span class="text-brand-orange font-medium">Lenovo ThinkPad X1 Carbon Gen 10</span>
+        </div>
+
+        <!-- Product Presentation -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16">
+
+            <!-- Image Gallery -->
+            <div class="lg:col-span-7 flex flex-col gap-4">
+                <div
+                    class="glass-panel rounded-2xl aspect-video flex items-center justify-center p-8 relative overflow-hidden group">
+                    <div
+                        class="absolute inset-0 bg-brand-orange/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <div
+                        class="absolute top-4 left-4 bg-gradient-to-r from-brand-red to-brand-orange text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider z-10">
+                        Brand New</div>
+                    <img src="images/VIC_BALACK_285x.avif" alt="ThinkPad X1 Carbon"
+                        class="w-full h-full object-contain relative z-10 drop-shadow-2xl hover:scale-105 transition-transform duration-500" />
+                </div>
+
+                <div class="grid grid-cols-4 gap-4">
+                    <button
+                        class="glass-panel rounded-xl aspect-video flex items-center justify-center p-2 opacity-50 hover:opacity-100 transition-opacity thumbnail-active border border-transparent">
+                        <img src="images/VIC_BALACK_285x.avif" alt="Thumb 1" class="w-full h-full object-contain" />
+                    </button>
+                    <button
+                        class="glass-panel rounded-xl aspect-video flex items-center justify-center p-2 opacity-50 hover:opacity-100 transition-opacity border border-transparent hover:border-brand-red/50">
+                        <img src="images/dell-3520_1024x1024@2x.webp" alt="Thumb 2"
+                            class="w-full h-full object-contain" />
+                    </button>
+                    <button
+                        class="glass-panel rounded-xl aspect-video flex items-center justify-center p-2 opacity-50 hover:opacity-100 transition-opacity border border-transparent hover:border-brand-red/50">
+                        <img src="images/hp-450-10-1_688b7cd7-91da-4895-a195-ba2a2ae37f26_1024x1024@2x.webp"
+                            alt="Thumb 3" class="w-full h-full object-contain" />
+                    </button>
+                    <button
+                        class="glass-panel rounded-xl aspect-video flex items-center justify-center p-2 opacity-50 hover:opacity-100 transition-opacity border border-transparent hover:border-brand-red/50">
+                        <img src="images/omen-16_1024x1024@2x.webp" alt="Thumb 4"
+                            class="w-full h-full object-contain" />
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Details -->
+            <div class="lg:col-span-5 flex flex-col">
+                <div class="text-sm font-bold text-gray-500 uppercase tracking-widest mb-2 flex items-center gap-2">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/Lenovo_logo_2015.svg"
+                        class="h-4 opacity-50 dark:invert" alt="Lenovo">
+                    Lenovo
+                </div>
+                <h1
+                    class="font-display font-black text-3xl lg:text-5xl text-brand-dark dark:text-white mb-4 leading-tight">
+                    ThinkPad X1 Carbon <br><span class="text-gradient text-2xl lg:text-4xl">Gen 10</span></h1>
+
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="flex items-center text-brand-orange text-sm">
+                        <span class="material-symbols-outlined text-[18px]">star</span>
+                        <span class="material-symbols-outlined text-[18px]">star</span>
+                        <span class="material-symbols-outlined text-[18px]">star</span>
+                        <span class="material-symbols-outlined text-[18px]">star</span>
+                        <span class="material-symbols-outlined text-[18px]">star_half</span>
+                    </div>
+                    <span class="text-sm text-gray-600 dark:text-gray-400">4.8 (124 Reviews)</span>
+                    <span class="px-2 py-0.5 rounded bg-[#25D366]/20 text-[#25D366] text-xs font-bold ml-auto border border-[#25D366]/30">In Stock</span>
+                </div>
+
+                <div class="font-display font-black text-4xl text-brand-dark dark:text-white mb-8 border-b border-black/10 dark:border-white/10 pb-6 flex items-end gap-3">
+                    $1,499 <span class="text-lg text-gray-500 line-through font-medium mb-1">$1,699</span>
+                </div>
+
+                <!-- Specs Summary -->
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl p-3 flex items-start gap-3">
+                        <span class="material-symbols-outlined text-brand-orange mt-0.5">memory</span>
+                        <div>
+                            <div class="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Processor</div>
+                            <div class="text-sm text-brand-dark dark:text-white font-medium">Intel Core i7-1260P</div>
+                        </div>
+                    </div>
+                    <div class="bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl p-3 flex items-start gap-3">
+                        <span class="material-symbols-outlined text-brand-orange mt-0.5">storage</span>
+                        <div>
+                            <div class="text-[10px] text-gray-500 font-bold uppercase tracking-wider">RAM</div>
+                            <div class="text-sm text-brand-dark dark:text-white font-medium">16GB LPDDR5</div>
+                        </div>
+                    </div>
+                    <div class="bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl p-3 flex items-start gap-3">
+                        <span class="material-symbols-outlined text-brand-orange mt-0.5">hard_drive</span>
+                        <div>
+                            <div class="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Storage</div>
+                            <div class="text-sm text-brand-dark dark:text-white font-medium">512GB NVMe SSD</div>
+                        </div>
+                    </div>
+                    <div class="bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl p-3 flex items-start gap-3">
+                        <span class="material-symbols-outlined text-brand-orange mt-0.5">desktop_windows</span>
+                        <div>
+                            <div class="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Display</div>
+                            <div class="text-sm text-brand-dark dark:text-white font-medium">14" WUXGA (1920x1200)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-8">
+                    The 14" ThinkPad X1 Carbon Gen 10 laptop rolls out a host of new features that add convenience, improve technology, and enrich your experience—all while retaining its legendary premium, thin, and light chassis. Experience enterprise-level performance wrapped in a carbon-fiber weave.
+                </p>
+
+                <!-- Actions -->
+                <div class="flex flex-col sm:flex-row gap-4 mt-auto">
+                    <a href="#" onclick="orderViaWhatsApp(event)" class="flex-1 py-4 bg-gradient-to-r from-[#25D366] to-[#1da851] hover:from-[#1da851] hover:to-[#128C7E] text-white rounded-xl font-bold flex items-center justify-center gap-2 transition-all transform hover:-translate-y-1 shadow-[0_10px_20px_-10px_rgba(37,211,102,0.5)]">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Buy Now
+                    </a>
+                    <button class="w-14 sm:w-auto px-4 py-4 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:bg-brand-red hover:border-brand-red text-brand-dark dark:text-white hover:text-white rounded-xl font-bold flex items-center justify-center gap-2 transition-all">
+                        <span class="material-symbols-outlined">favorite</span>
+                    </button>
+                </div>
+                
+                <div class="mt-6 flex items-center gap-4 text-xs text-gray-500 font-medium">
+                    <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-brand-red">local_shipping</span> Nationwide Delivery</span>
+                    <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-brand-red">verified_user</span> 7-Day Checking Warranty</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Specifications Tab -->
+        <div class="glass-panel rounded-2xl p-8 mb-16">
+            <h2 class="font-display font-black text-2xl text-brand-dark dark:text-white mb-6 flex items-center gap-3">
+                <span class="material-symbols-outlined text-brand-orange text-3xl">build_circle</span>
+                Technical Specifications
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-0">
+                <div class="flex justify-between py-4 border-b border-black/5 dark:border-white/5">
+                    <span class="text-gray-600 dark:text-gray-400">Processor</span>
+                    <span class="text-brand-dark dark:text-white font-medium text-right">Intel Core i7-1260P (12 Cores, 16 Threads, up to 4.7GHz)</span>
+                </div>
+                <div class="flex justify-between py-4 border-b border-black/5 dark:border-white/5">
+                    <span class="text-gray-600 dark:text-gray-400">Memory</span>
+                    <span class="text-brand-dark dark:text-white font-medium text-right">16GB LPDDR5-5200MHz (Soldered)</span>
+                </div>
+                <div class="flex justify-between py-4 border-b border-black/5 dark:border-white/5">
+                    <span class="text-gray-600 dark:text-gray-400">Storage</span>
+                    <span class="text-brand-dark dark:text-white font-medium text-right">512GB PCIe NVMe Gen 4 SSD</span>
+                </div>
+                <div class="flex justify-between py-4 border-b border-black/5 dark:border-white/5">
+                    <span class="text-gray-600 dark:text-gray-400">Display</span>
+                    <span class="text-brand-dark dark:text-white font-medium text-right">14" WUXGA (1920 x 1200) IPS, Anti-Glare, 400 nits, 100% sRGB</span>
+                </div>
+                <div class="flex justify-between py-4 border-b border-black/5 dark:border-white/5">
+                    <span class="text-gray-600 dark:text-gray-400">Graphics</span>
+                    <span class="text-brand-dark dark:text-white font-medium text-right">Integrated Intel Iris Xe Graphics</span>
+                </div>
+                <div class="flex justify-between py-4 border-b border-black/5 dark:border-white/5">
+                    <span class="text-gray-600 dark:text-gray-400">Operating System</span>
+                    <span class="text-brand-dark dark:text-white font-medium text-right">Windows 11 Pro 64-bit</span>
+                </div>
+                <div class="flex justify-between py-4 border-b border-black/5 dark:border-white/5">
+                    <span class="text-gray-600 dark:text-gray-400">Battery</span>
+                    <span class="text-brand-dark dark:text-white font-medium text-right">57Whr internal battery, Rapid Charge</span>
+                </div>
+                <div class="flex justify-between py-4 border-b border-black/5 dark:border-white/5">
+                    <span class="text-gray-600 dark:text-gray-400">Weight</span>
+                    <span class="text-brand-dark dark:text-white font-medium text-right">Starting at 1.12 kg (2.48 lbs)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        <div class="mb-12">
+            <h2 class="font-display font-black text-2xl text-brand-dark dark:text-white mb-8 border-l-4 border-brand-red pl-4">Similar Products You May Like</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Related 1 -->
+                <div class="glass-panel p-4 rounded-xl flex flex-col group card-hover">
+                    <div class="relative mb-4 h-40 bg-transparent rounded-lg flex items-center justify-center p-4">
+                        <img src="images/dell-3520_1024x1024@2x.webp" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500 drop-shadow-lg" alt="Dell XPS" />
+                    </div>
+                    <div class="text-[10px] font-bold text-gray-500 uppercase mb-1">Dell</div>
+                    <h3 class="font-display font-bold text-sm text-brand-dark dark:text-white mb-2 leading-tight group-hover:text-brand-orange transition-colors line-clamp-1"><a href="#">Dell XPS 13 Plus</a></h3>
+                    <div class="flex items-center justify-between mt-auto">
+                        <div class="font-display font-black text-lg text-brand-dark dark:text-white">$1,399</div>
+                        <a href="#" class="w-8 h-8 rounded-full bg-black/5 dark:bg-white/5 hover:bg-brand-red text-brand-dark dark:text-white hover:text-white flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+                    </div>
+                </div>
+
+                <!-- Related 2 -->
+                <div class="glass-panel p-4 rounded-xl flex flex-col group card-hover">
+                    <div class="relative mb-4 h-40 bg-transparent rounded-lg flex items-center justify-center p-4">
+                        <img src="images/hp-450-10_66c5c90e-d5a2-45fe-8d07-f607ed7a2815_1024x1024@2x.webp" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500 drop-shadow-lg" alt="MacBook" />
+                    </div>
+                    <div class="text-[10px] font-bold text-gray-500 uppercase mb-1">Apple</div>
+                    <h3 class="font-display font-bold text-sm text-brand-dark dark:text-white mb-2 leading-tight group-hover:text-brand-orange transition-colors line-clamp-1"><a href="#">MacBook Air M2</a></h3>
+                    <div class="flex items-center justify-between mt-auto">
+                        <div class="font-display font-black text-lg text-brand-orange">$1,199</div>
+                        <a href="#" class="w-8 h-8 rounded-full bg-black/5 dark:bg-white/5 hover:bg-brand-red text-brand-dark dark:text-white hover:text-white flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+                    </div>
+                </div>
+
+                 <!-- Related 3 -->
+                 <div class="glass-panel p-4 rounded-xl flex flex-col group card-hover">
+                    <div class="relative mb-4 h-40 bg-transparent rounded-lg flex items-center justify-center p-4">
+                        <img src="images/hp_elitebook_640_g101_1024x1024@2x.webp" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500 drop-shadow-lg" alt="Asus" />
+                    </div>
+                    <div class="text-[10px] font-bold text-gray-500 uppercase mb-1">ASUS</div>
+                    <h3 class="font-display font-bold text-sm text-brand-dark dark:text-white mb-2 leading-tight group-hover:text-brand-orange transition-colors line-clamp-1"><a href="#">ZenBook 14 OLED</a></h3>
+                    <div class="flex items-center justify-between mt-auto">
+                        <div class="font-display font-black text-lg text-brand-dark dark:text-white">$1,099</div>
+                        <a href="#" class="w-8 h-8 rounded-full bg-black/5 dark:bg-white/5 hover:bg-brand-red text-brand-dark dark:text-white hover:text-white flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+                    </div>
+                </div>
+
+                <!-- Related 4 -->
+                <div class="glass-panel p-4 rounded-xl flex flex-col group card-hover">
+                    <div class="relative mb-4 h-40 bg-transparent rounded-lg flex items-center justify-center p-4">
+                        <img src="images/hp-450-10-1_688b7cd7-91da-4895-a195-ba2a2ae37f26_1024x1024@2x.webp" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500 drop-shadow-lg" alt="HP" />
+                    </div>
+                    <div class="text-[10px] font-bold text-gray-500 uppercase mb-1">HP</div>
+                    <h3 class="font-display font-bold text-sm text-brand-dark dark:text-white mb-2 leading-tight group-hover:text-brand-orange transition-colors line-clamp-1"><a href="#">Spectre x360 14</a></h3>
+                    <div class="flex items-center justify-between mt-auto">
+                        <div class="font-display font-black text-lg text-brand-dark dark:text-white">$1,449</div>
+                        <a href="#" class="w-8 h-8 rounded-full bg-black/5 dark:bg-white/5 hover:bg-brand-red text-brand-dark dark:text-white hover:text-white flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark pt-20 pb-10 border-t-4 border-brand-red relative overflow-hidden mt-12">
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-2xl h-32 bg-brand-red/10 blur-[100px] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-12 mb-12 relative z-10">
+            
+            <div class="md:col-span-4">
+                <a href="index.html" class="flex items-center space-x-3 mb-6">
+                    <div class="w-10 h-10 bg-brand-red rounded-full flex items-center justify-center">
+                        <span class="font-display font-black text-white text-xl">4A</span>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-display font-black text-xl tracking-tight text-white">LAPTOP CITY</span>
+                    </div>
+                </a>
+                <p class="text-gray-400 text-sm mb-6 max-w-sm">
+                    We deals in all kind of Laptop and Repairing Lab. Providing precision hardware solutions and expert technical services.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-brand-red hover:text-white transition-colors">
+                        <span class="font-bold text-lg">f</span>
+                    </a>
+                    <a href="https://wa.me/923007788853" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-[#25D366] hover:text-white transition-colors">
+                        <i class="fa-brands fa-whatsapp text-[20px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="md:col-span-4">
+                <h4 class="font-display font-bold text-white text-lg mb-6 uppercase tracking-wider">Contact Info</h4>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li class="flex items-start">
+                        <span class="material-symbols-outlined text-brand-red mr-3 text-[20px]">person</span>
+                        <span class="font-medium text-white">M. Hafiz Aleem Akhtar</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="material-symbols-outlined text-brand-red mr-3 text-[20px]">location_on</span>
+                        <span>Shop # 51, Ground Floor<br>3rd Gallery, Rex City<br>Faisalabad.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="material-symbols-outlined text-brand-red mr-3 text-[20px]">call</span>
+                        <span>+92 300 77 888 53</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="material-symbols-outlined text-brand-red mr-3 text-[20px]">mail</span>
+                        <span>akhtaraleem555@gmail.com</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-4">
+                <h4 class="font-display font-bold text-white text-lg mb-6 uppercase tracking-wider">Quick Links</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="index.html" class="hover:text-brand-orange transition-colors flex items-center"><span class="material-symbols-outlined text-[16px] mr-2">arrow_right</span> Home</a></li>
+                    <li><a href="products.html" class="hover:text-brand-orange transition-colors flex items-center"><span class="material-symbols-outlined text-[16px] mr-2">arrow_right</span> Shop Laptops</a></li>
+                    <li><a href="index.html#repair" class="hover:text-brand-orange transition-colors flex items-center"><span class="material-symbols-outlined text-[16px] mr-2">arrow_right</span> Repairing Lab</a></li>
+                    <li><a href="#" class="hover:text-brand-orange transition-colors flex items-center"><span class="material-symbols-outlined text-[16px] mr-2">arrow_right</span> Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 font-medium">
+            <p>&copy; 2026 4A LAPTOP CITY. All Rights Reserved.</p>
+            <div class="mt-4 md:mt-0 space-x-4">
+                <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+                    <li><a href="index.html" class="hover:text-brand-orange transition-colors flex items-center"><span class="material-symbols-outlined text-[16px] mr-2">arrow_right</span> Home</a></li>
+                    <li><a href="products.html" class="hover:text-brand-orange transition-colors flex items-center"><span class="material-symbols-outlined text-[16px] mr-2">arrow_right</span> Shop Laptops</a></li>
+                    <li><a href="index.html#repair" class="hover:text-brand-orange transition-colors flex items-center"><span class="material-symbols-outlined text-[16px] mr-2">arrow_right</span> Repairing Lab</a></li>
+                    <li><a href="#" class="hover:text-brand-orange transition-colors flex items-center"><span class="material-symbols-outlined text-[16px] mr-2">arrow_right</span> Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 border-t border-black/10 dark:border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 font-medium">
+            <p>&copy; 2026 4A LAPTOP CITY. All Rights Reserved.</p>
+            <div class="mt-4 md:mt-0 space-x-4">
+                <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function orderViaWhatsApp(e) {
+            e.preventDefault();
+            const title = document.querySelector('h1').innerText.replace(/\s+/g, ' ').trim();
+            const price = document.querySelector('.font-display.font-black.text-4xl').childNodes[0].nodeValue.trim();
+            
+            const specs = Array.from(document.querySelectorAll('.grid.grid-cols-2 > div > div')).map(div => {
+                const label = div.querySelector('.text-\\[10px\\]').innerText;
+                const val = div.querySelector('.text-sm').innerText;
+                return `- ${label}: ${val}`;
+            }).join('\n');
+
+            const message = `Hi! I'm interested in buying this laptop:\n*Model:* ${title}\n*Price:* ${price}\n\n*Specifications:*\n${specs}\n\nCan you please confirm if this is available?`;
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/923007788853?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
